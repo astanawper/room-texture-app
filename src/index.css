@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --orange: #ff6b35;
+  --cyan: #00e5cc;
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --dim: #1a1a24;
+  --border: #2a2a3a;
+  --muted: #55556a;
+  --text: #e0dfd8;
+  --text-dim: #9999b0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Mono', monospace;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* Selection color */
+::selection { background: rgba(255, 107, 53, 0.3); color: var(--text); }
+
+/* ─── Upload Screen ─────────────────────────────────────────────── */
+.upload-bg {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(255, 107, 53, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 107, 53, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: -1px -1px;
+}
+
+.drop-zone {
+  border: 1px dashed var(--border);
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.drop-zone.dragging {
+  border-color: var(--orange);
+  background: rgba(255, 107, 53, 0.04);
+}
+
+.drop-zone:hover {
+  border-color: var(--muted);
+}
+
+/* ─── Scene HUD ─────────────────────────────────────────────────── */
+.hud-panel {
+  background: rgba(10, 10, 15, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+}
+
+/* ─── Prompt Panel ──────────────────────────────────────────────── */
+.prompt-panel {
+  background: rgba(10, 10, 15, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.prompt-input {
+  background: var(--dim);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  transition: border-color 0.15s;
+  resize: none;
+  outline: none;
+}
+
+.prompt-input:focus {
+  border-color: var(--orange);
+}
+
+.prompt-input::placeholder {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ─── Buttons ───────────────────────────────────────────────────── */
+.btn-primary {
+  background: var(--orange);
+  color: #0a0a0f;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--cyan);
+  border: 1px solid rgba(0, 229, 204, 0.35);
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(0, 229, 204, 0.08);
+  border-color: var(--cyan);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ─── Crosshair ─────────────────────────────────────────────────── */
+.crosshair-line {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 3px rgba(0,0,0,0.6);
+}
+
+/* ─── Animations ────────────────────────────────────────────────── */
+@keyframes pulse-orange {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-fade-in { animation: fade-in 0.3s ease forwards; }
+.animate-slide-up { animation: slide-up 0.25s ease forwards; }
+.animate-pulse-orange { animation: pulse-orange 1.5s ease infinite; }
+.animate-spin-slow { animation: spin-slow 2s linear infinite; }
+
+/* ─── Tag/Badge ─────────────────────────────────────────────────── */
+.surface-badge {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+.badge-wall { background: rgba(255, 107, 53, 0.15); color: var(--orange); border: 1px solid rgba(255, 107, 53, 0.3); }
+.badge-floor { background: rgba(0, 229, 204, 0.1); color: var(--cyan); border: 1px solid rgba(0, 229, 204, 0.25); }
+.badge-ceiling { background: rgba(140, 120, 255, 0.1); color: #a090ff; border: 1px solid rgba(140, 120, 255, 0.25); }
+.badge-other { background: rgba(85, 85, 106, 0.2); color: var(--muted); border: 1px solid var(--border); }
+
+/* ─── Notification toast ────────────────────────────────────────── */
+.toast {
+  animation: fade-in 0.2s ease forwards;
+}
